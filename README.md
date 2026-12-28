@@ -1,9 +1,9 @@
 # Closed-Loop SD-WAN BGP Traffic Engineering
 
-![CI Pipeline](https://github.com)
-![Python](https://shields.io)
-![Ansible](https://shields.io)
-![Cisco IOS-XE](https://shields.io)
+![CI Pipeline](https://github.com/miguelbarriosj/closed-loop-sdwan-bgp/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![Ansible](https://img.shields.io/badge/Ansible-Cisco_IOS-red)
+![Cisco IOS-XE](https://img.shields.io/badge/Cisco-IOS--XE_%2F_IOL-049fd9)
 
 An automated **Closed-Loop Traffic Engineering** controller built for multi-homed WAN environments. It streams real-time SLA metrics via **Model-Driven Telemetry (`YANG-Push` over `gRPC`)** from a Cisco IOS-XE edge node (`CSR1000v`) into `Telegraf` and `InfluxDB v2`, dynamically steering branch traffic between **MPLS** and **Internet (INET)** GRE/IPsec overlay transports using **iBGP path attributes** (`Local-Preference` and `MED`).
 

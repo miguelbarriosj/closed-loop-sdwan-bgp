@@ -7,7 +7,7 @@ os.environ.setdefault("EDGE_ROUTER_IP", "192.0.2.1")
 os.environ.setdefault("ROUTER_USER", "netops")
 os.environ.setdefault("ROUTER_PASS", "dummy_pass")
 
-from scripts.actuator_netmiko import apply_bgp_policy, build_bgp_commands  # noqa: E402
+from scripts.actuator_netmiko import apply_bgp_policy, build_bgp_commands
 
 BGP_OK = """
 Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd

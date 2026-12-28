@@ -2,7 +2,7 @@ import os
 
 os.environ.setdefault("INFLUX_TOKEN", "dummy-ci-token")
 
-from scripts.decision_engine import MAX_LOSS_PCT, MAX_RTT_MS, evaluate_path  # noqa: E402
+from scripts.decision_engine import MAX_LOSS_PCT, MAX_RTT_MS, evaluate_path
 
 HEALTHY = {"rtt": 20.0, "loss": 0.0}
 HIGH_RTT = {"rtt": MAX_RTT_MS + 50.0, "loss": 0.0}
