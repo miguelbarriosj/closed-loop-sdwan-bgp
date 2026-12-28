@@ -1,0 +1,11 @@
+services:
+  net-control:
+    build: .
+    image: net-auto:v1
+    container_name: net-control
+    command: tail -f /dev/null
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    network_mode: host
+    restart: unless-stopped
