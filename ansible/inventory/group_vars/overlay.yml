@@ -1,0 +1,11 @@
+---
+overlay:
+  psk: "{{ vault_overlay_psk }}"
+  mtu: 1400
+  bfd_interval: 500
+
+bgp:
+  local_as: 65510
+  core_neighbors:
+    - 172.16.1.1
+    - 172.16.2.1

@@ -1,0 +1,9 @@
+---
+ansible_connection: ansible.netcommon.network_cli
+ansible_network_os: cisco.ios.ios
+ansible_network_cli_ssh_type: libssh
+ansible_user: admin
+ansible_password: "{{ vault_ansible_password }}"
+ansible_become: true
+ansible_become_method: enable
+ansible_become_password: "{{ vault_ansible_become_password }}"

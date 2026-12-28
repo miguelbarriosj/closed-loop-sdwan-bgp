@@ -1,0 +1,59 @@
+---
+hostname: hq
+
+wan_links:
+  - interface: Ethernet0/1
+    description: WAN to ISP
+    ip: 203.0.113.1
+    mask: 255.255.255.254
+  - interface: Ethernet0/2
+    description: WAN to MPLS
+    ip: 10.0.10.1
+    mask: 255.255.255.254
+
+static_routes:
+  - prefix: 203.0.113.0
+    mask: 255.255.255.0
+    next_hop: 203.0.113.0
+  - prefix: 10.0.10.0
+    mask: 255.255.255.0
+    next_hop: 10.0.10.0
+
+loopback:
+  name: Loopback0
+  description: Router-ID / tunnel source
+  ip: 10.255.0.1
+  mask: 255.255.255.255
+
+lan:
+  name: Loopback20
+  description: Simulated LAN HQ
+  ip: 10.10.0.1
+  mask: 255.255.255.0
+
+tunnel_interfaces:
+  - name: Tunnel1
+    ip: 172.16.1.1
+    mask: 255.255.255.0
+    network_id: 101
+    source_interface: Ethernet0/1
+  - name: Tunnel2
+    ip: 172.16.2.1
+    mask: 255.255.255.0
+    network_id: 102
+    source_interface: Ethernet0/2
+
+bgp_config:
+  router_id: 10.255.0.1
+  neighbors:
+    - ip: 172.16.1.11
+      rr_client: true
+    - ip: 172.16.2.11
+      rr_client: true
+    - ip: 172.16.1.12
+      rr_client: true
+    - ip: 172.16.2.12
+      rr_client: true
+  networks:
+    - prefix: 10.10.0.0
+      mask: 255.255.255.0

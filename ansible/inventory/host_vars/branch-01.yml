@@ -1,0 +1,61 @@
+---
+hostname: branch-01
+
+wan_links:
+  - interface: GigabitEthernet1
+    description: WAN to ISP
+    ip: 203.0.113.3
+    mask: 255.255.255.254
+  - interface: GigabitEthernet2
+    description: WAN to MPLS
+    ip: 10.0.10.3
+    mask: 255.255.255.254
+
+static_routes:
+  - prefix: 203.0.113.0
+    mask: 255.255.255.0
+    next_hop: 203.0.113.2
+  - prefix: 10.0.10.0
+    mask: 255.255.255.0
+    next_hop: 10.0.10.2
+
+loopback:
+  name: Loopback0
+  description: Router-ID
+  ip: 10.255.0.11
+  mask: 255.255.255.255
+
+lan:
+  name: Loopback20
+  description: Branch-01 LAN
+  ip: 10.10.10.1
+  mask: 255.255.255.0
+
+tunnel_interfaces:
+  - name: Tunnel1
+    description: Overlay over INET
+    ip: 172.16.1.11
+    mask: 255.255.255.0
+    network_id: 101
+    source_interface: GigabitEthernet1
+    peer_underlay_ip: 203.0.113.1
+  - name: Tunnel2
+    description: Overlay over MPLS
+    ip: 172.16.2.11
+    mask: 255.255.255.0
+    network_id: 102
+    source_interface: GigabitEthernet2
+    peer_underlay_ip: 10.0.10.1
+
+bgp_config:
+  router_id: 10.255.0.11
+  neighbors:
+    - ip: 172.16.1.1
+      rr_client: false
+      link_type: internet
+    - ip: 172.16.2.1
+      rr_client: false
+      link_type: mpls
+  networks:
+    - prefix: 10.10.10.0
+      mask: 255.255.255.0

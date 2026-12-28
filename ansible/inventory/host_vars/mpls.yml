@@ -1,0 +1,16 @@
+---
+hostname: MPLS
+
+wan_links:
+  - interface: Ethernet0/0
+    description: Link to Core-GW
+    ip: 10.0.10.0
+    mask: 255.255.255.254
+  - interface: Ethernet0/1
+    description: Link to Branch-01
+    ip: 10.0.10.2
+    mask: 255.255.255.254
+  - interface: Ethernet0/2
+    description: Link to Branch-02
+    ip: 10.0.10.4
+    mask: 255.255.255.254
