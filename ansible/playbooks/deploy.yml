@@ -1,0 +1,70 @@
+---
+- name: Deploy underlay
+  hosts: routers
+  gather_facts: false
+  tags:
+    - underlay
+  tasks:
+    - name: Enable WAN interfaces
+      cisco.ios.ios_interfaces:
+        config:
+          - name: "{{ item.interface }}"
+            enabled: true
+        state: merged
+      loop: "{{ wan_links }}"
+
+    - name: Render underlay
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../templates/underlay.j2"
+        dest: "{{ playbook_dir }}/../rendered/{{ inventory_hostname }}_underlay.cfg"
+      delegate_to: localhost
+      check_mode: false
+
+    - name: Push underlay
+      cisco.ios.ios_config:
+        src: "{{ playbook_dir }}/../rendered/{{ inventory_hostname }}_underlay.cfg"
+      save_when: changed
+
+- name: Deploy overlay
+  hosts: overlay
+  gather_facts: false
+  tags:
+    - overlay
+  tasks:
+    - name: Render overlay
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../templates/overlay_tunnels.j2"
+        dest: "{{ playbook_dir }}/../rendered/{{ inventory_hostname }}_overlay.cfg"
+      delegate_to: localhost
+      check_mode: false
+
+    - name: Push overlay
+      cisco.ios.ios_config:
+        src: "{{ playbook_dir }}/../rendered/{{ inventory_hostname }}_overlay.cfg"
+      save_when: changed
+
+    - name: Enable tunnel interfaces
+      cisco.ios.ios_interfaces:
+        config:
+          - name: "{{ item.name }}"
+            enabled: true
+        state: merged
+      loop: "{{ tunnel_interfaces }}"
+
+- name: Deploy BGP
+  hosts: overlay
+  gather_facts: false
+  tags:
+    - bgp
+  tasks:
+    - name: Render BGP
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../templates/bgp.j2"
+        dest: "{{ playbook_dir }}/../rendered/{{ inventory_hostname }}_bgp.cfg"
+      delegate_to: localhost
+      check_mode: false
+
+    - name: Push BGP
+      cisco.ios.ios_config:
+        src: "{{ playbook_dir }}/../rendered/{{ inventory_hostname }}_bgp.cfg"
+      save_when: changed

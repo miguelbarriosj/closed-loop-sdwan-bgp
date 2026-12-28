@@ -1,0 +1,40 @@
+router bgp {{ bgp.local_as }}
+ bgp router-id {{ bgp_config.router_id }}
+ bgp log-neighbor-changes
+{% for nbr in bgp_config.neighbors %}
+ neighbor {{ nbr.ip }} remote-as {{ bgp.local_as }}
+ neighbor {{ nbr.ip }} fall-over bfd
+{% endfor %}
+ !
+ address-family ipv4
+{% for net in bgp_config.networks %}
+  network {{ net.prefix }} mask {{ net.mask }}
+{% endfor %}
+{% for nbr in bgp_config.neighbors %}
+  neighbor {{ nbr.ip }} activate
+{% if nbr.rr_client %}
+  neighbor {{ nbr.ip }} route-reflector-client
+{% elif nbr.link_type == 'mpls' %}
+  neighbor {{ nbr.ip }} route-map IN_MPLS_PREFERENCE in
+  neighbor {{ nbr.ip }} route-map OUT_MPLS_MED out
+{% elif nbr.link_type == 'internet' %}
+  neighbor {{ nbr.ip }} route-map IN_INET_PREFERENCE in
+  neighbor {{ nbr.ip }} route-map OUT_INET_MED out
+{% endif %}
+{% endfor %}
+ exit-address-family
+!
+{% if 'branches' in group_names %}
+route-map OUT_MPLS_MED permit 10
+ set metric 10
+!
+route-map IN_INET_PREFERENCE permit 10
+ set local-preference 100
+!
+route-map OUT_INET_MED permit 10
+ set metric 50
+!
+route-map IN_MPLS_PREFERENCE permit 10
+ set local-preference 200
+!
+{% endif %}

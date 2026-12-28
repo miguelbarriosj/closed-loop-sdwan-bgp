@@ -1,0 +1,12 @@
+!
+{% for tun in tunnel_interfaces %}
+interface {{ tun.name }}
+ description {{ tun.description }}
+ ip address {{ tun.ip }} {{ tun.mask }}
+ no ip redirects
+ tunnel source {{ tun.source_interface }}
+ tunnel destination {{ tun.peer_underlay_ip }}
+ tunnel mode gre ip
+ tunnel key {{ tun.network_id }}
+!
+{% endfor %}

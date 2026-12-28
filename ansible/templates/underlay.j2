@@ -1,0 +1,25 @@
+hostname {{ hostname }}
+!
+{% for link in wan_links %}
+interface {{ link.interface }}
+ description {{ link.description }}
+ ip address {{ link.ip }} {{ link.mask }}
+!
+{% endfor %}
+{% if loopback is defined %}
+interface {{ loopback.name }}
+ description {{ loopback.description }}
+ ip address {{ loopback.ip }} {{ loopback.mask }}
+!
+{% endif %}
+{% if lan is defined %}
+interface {{ lan.name }}
+ description {{ lan.description }}
+ ip address {{ lan.ip }} {{ lan.mask }}
+!
+{% endif %}
+{% if static_routes is defined %}
+{% for route in static_routes %}
+ip route {{ route.prefix }} {{ route.mask }} {{ route.next_hop }}
+{% endfor %}
+{% endif %}
