@@ -1,0 +1,10 @@
+.vault_pass
+vault_pass.txt
+*.retry
+__pycache__/
+*.pyc
+.env
+ansible/rendered/
+.pytest_cache/
+.ruff_cache/
+.coverage
